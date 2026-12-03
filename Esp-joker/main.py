@@ -12,9 +12,10 @@ oled.fill(0)
 oled.text("Hello ESP32!", 0, 0)
 oled.text("OLED 0.91 OK", 0, 12)
 oled.show() 
- 
+
 count = 0
 while True:
+    oled.fill_rect(0, 24, 128, 8, 0)
     oled.fill_rect(0, 24, 128, 8, 0)
     oled.text("Count: {}".format(count), 0, 24)
     oled.show()
