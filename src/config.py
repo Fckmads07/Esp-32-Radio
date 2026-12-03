@@ -80,3 +80,5 @@ ERREUR_NOUVEL_ESSAI_MS = 3000   # ERREUR -> DEMARRAGE
 # ---------------------------------------------------------------------------
 
 DOSSIER_MELODIES = "melodies"   # fichiers .txt RTTTL dans la flash
+ARTICULATION_POURCENT = 10      # fin de chaque note muette, pour separer les notes
+RETARD_MAX_MS = 100             # au-dela, le lecteur se recale au lieu de rattraper
