@@ -57,6 +57,8 @@ DEL_FACTEUR_NUIT = 0.20   # DEL rythme tamisee en mode NUIT
 # ---------------------------------------------------------------------------
 
 ADC_NB_LECTURES = 8       # moyenne de plusieurs lectures ADC
+CAPTEURS_PERIODE_MS = 50  # lecture du potentiometre et de la photoresistance
+POT_HYSTERESE = 0.02      # le volume ne change que si le pot bouge de 2 %
 
 # Photoresistance : seuils sur une echelle de luminosite de 0 (noir) a 65535.
 # Valeurs provisoires, a calibrer avec tests/test_capteurs.py.

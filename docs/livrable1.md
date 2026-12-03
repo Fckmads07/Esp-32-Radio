@@ -13,7 +13,7 @@ On laisse souvent la musique jouer dans une pièce vide, et le volume reste trop
 RadioSense est un petit lecteur de musique autonome, pour une chambre ou un bureau, qui s'adapte à son environnement.
 Il joue des mélodies enregistrées dans la mémoire flash de l'ESP32 (fichiers texte au format RTTTL) sur un buzzer passif.
 Un écran LCD affiche le titre, l'état, le numéro de piste et le volume. Trois boutons et un potentiomètre servent à le contrôler.
-Quand personne n'est présent pendant 60 s (capteur PIR), il se met en pause et en veille, puis reprend dès qu'une présence est détectée.
+Quand personne n'est présent pendant 60 s (capteur PIR), il se met en pause et en veille, puis reprend dès qu'une présence est détectée ou qu'un bouton est pressé.
 Dans une pièce sombre (photorésistance), il passe en mode NUIT : le volume est plafonné et la DEL est tamisée.
 
 ## 2. Diagramme fonctionnel
@@ -65,9 +65,10 @@ stateDiagram-v2
   LECTURE --> LECTURE : PRÉC./SUIV. ou fin de mélodie
   LECTURE --> VEILLE : aucune présence 60 s
   PAUSE --> VEILLE : aucune présence 60 s
-  VEILLE --> LECTURE : présence (jouait avant)
-  VEILLE --> PAUSE : présence (était en pause)
-  LECTURE --> ERREUR : aucune mélodie lisible
+  VEILLE --> LECTURE : présence ou bouton (jouait avant)
+  VEILLE --> PAUSE : présence ou bouton (était en pause)
+  LECTURE --> ERREUR : aucune mélodie lisible ou LCD perdu
+  PAUSE --> ERREUR : LCD perdu
   ERREUR --> DEMARRAGE : nouvel essai aux 3 s ou bouton
 
   note right of LECTURE
@@ -82,8 +83,10 @@ stateDiagram-v2
 | DÉMARRAGE | Vérifie le LCD et charge la liste des mélodies | « Chargement… » | éteinte |
 | LECTURE | La mélodie joue sur le buzzer (DEL rythme active) | titre, n° de piste, volume, ▶ | éteinte |
 | PAUSE | La mélodie est arrêtée temporairement | titre, n° de piste, volume, ❚❚ | éteinte |
-| VEILLE | Aucune présence pendant 60 s (reprise au retour) | éteint (rétroéclairage coupé) | clignote (1 Hz) |
-| ERREUR | LCD non détecté ou aucune mélodie valide | « Aucune mélodie » (si le LCD répond) | allumée fixe |
+| VEILLE | Aucune présence pendant 60 s (reprise au retour ou sur un bouton) | éteint (rétroéclairage coupé) | clignote (1 Hz) |
+| ERREUR | LCD non détecté ou perdu, ou aucune mélodie valide | « Aucune mélodie » (si le LCD répond) | allumée fixe |
+
+Un appui sur un bouton compte comme une présence : il repousse la VEILLE et réveille l'appareil.
 
 ## 4. Correspondance avec les exigences
 
@@ -100,7 +103,7 @@ stateDiagram-v2
 | Au moins 2 modes | 5 états (DÉMARRAGE, LECTURE, PAUSE, VEILLE, ERREUR) + mode NUIT |
 | Réaction intelligente | Pause/veille automatique sans présence, reprise automatique, mode NUIT selon la lumière |
 | Traitement des données | Moyenne des lectures ADC, hystérésis, anti-rebond, conversion des notes RTTTL en fréquences et durées |
-| Gestion d'erreurs | LCD absent ou aucune mélodie valide → ERREUR, message LCD, DEL fixe, nouvel essai ; fichier invalide sauté |
+| Gestion d'erreurs | LCD absent ou perdu, ou aucune mélodie valide → ERREUR, message LCD, DEL fixe, nouvel essai ; fichier invalide sauté |
 | Code non bloquant | `ticks_ms()`/`ticks_diff()` pour l'enchaînement des notes, la veille et le clignotement (aucun `sleep`) |
 | Fonctionnement autonome | Démarrage automatique par `main.py`, aucun ordinateur requis |
 
