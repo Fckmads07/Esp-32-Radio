@@ -142,6 +142,12 @@ Le nom en premier est celui de la liste des composants disponibles.
 
 Vérification : aucun conflit. Seul l'ADC1 est utilisé (l'ADC2 serait inutilisable avec le Wi-Fi), GPIO34–35 servent uniquement d'entrées, et les broches de démarrage (GPIO0, 2, 5, 12 et 15) restent libres.
 
+### Schéma de câblage
+
+![Schéma de câblage détaillé de RadioSense sur l'ESP32 DevKit V1](schema_cablage.png)
+
+Fichier modifiable : [`schema_cablage.drawio`](schema_cablage.drawio) (à ouvrir avec draw.io).
+
 ## 7. Alimentation
 
 - **5 V (broche VIN, venant de l'USB ou de la Power Bank)** : LCD Module, PIR Motion Sensor.
