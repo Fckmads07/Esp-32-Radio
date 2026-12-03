@@ -115,4 +115,4 @@ Mon titre:d=4,o=5,b=120:c,d,e,c,2g,p,8a,8b,c6
 - Le titre fait au plus 16 caractères, sans accents (le LCD ne les affiche pas).
 - Les lignes qui commencent par `#` sont des commentaires.
 - Les pistes sont jouées dans l'ordre des noms de fichiers. Un fichier invalide est sauté sans arrêter l'appareil.
-- Seulement des airs du domaine public ou composés par l'équipe.
+- Seulement des airs du domaine public ou composés pour le projet.

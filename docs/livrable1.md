@@ -2,7 +2,7 @@
 
 **Projet : RadioSense — lecteur de musique intelligent**
 420-314 — Épreuve finale — Automne 2026 · Cégep Marie-Victorin
-Équipe : Madhav Ramdin, Jade Mendoza · Enseignant : Maxime
+Auteur : Madhav Ramdin (projet individuel) · Enseignant : Maxime
 
 > Tous les composants viennent de la liste des composants disponibles du cours
 > (`Composants_disponibles.xlsx`), sauf l'ESP32 DevKit V1.
@@ -159,17 +159,15 @@ Fichier modifiable : [`schema_cablage.drawio`](schema_cablage.drawio) (à ouvrir
   - Certaines batteries externes se coupent si la consommation est trop faible : la tester tôt, sinon utiliser un chargeur USB 5 V.
   - Masse commune à tous les modules.
 
-## 8. Répartition initiale du travail
+## 8. Organisation du travail
 
-| Madhav Ramdin | Jade Mendoza |
-|---|---|
-| Montage : buzzer passif, DEL rythme et DEL d'état | Montage : LCD I2C, 3 boutons, potentiomètre |
-| Code : lecture des mélodies RTTTL, liste de pistes, préc./suiv. | Code : machine à états et anti-rebond des boutons |
-| Code : enchaînement non bloquant des notes, volume PWM, DEL rythme | Code : affichage LCD (titre, piste, volume, état) |
-| Code : DEL d'état, gestion de l'état ERREUR | Montage + code : PIR (veille) et photorésistance (mode NUIT, hystérésis) |
-| Maquette : câblage interne du boîtier | Maquette : façade (LCD, boutons, potentiomètre) |
+Projet réalisé seul par Madhav Ramdin.
 
-**Ensemble :** tests d'intégration, documentation, préparation de l'oral.
+- Montage : LCD I2C, buzzer passif, 3 boutons, potentiomètre, photorésistance, PIR, DEL rythme et DEL d'état
+- Code : lecture des mélodies RTTTL, liste de pistes, enchaînement non bloquant des notes, volume PWM, DEL rythme
+- Code : machine à états, anti-rebond des boutons, affichage LCD, PIR (veille), photorésistance (mode NUIT, hystérésis), état ERREUR et DEL d'état
+- Maquette : câblage interne du boîtier et façade (LCD, boutons, potentiomètre)
+- Tests d'intégration, documentation, préparation de l'oral
 
 ## 9. Échéancier
 
