@@ -80,7 +80,7 @@ time.sleep_ms(2000)
 t0 = time.ticks_ms()
 pir_ok = False
 while time.ticks_diff(time.ticks_ms(), t0) < PIR_ATTENTE_MS:
-    reste = (PIR_ATTENTE_MS - time.ticks_diff(time.ticks_ms(), t0)) // 1000 + 1
+    reste = (PIR_ATTENTE_MS - time.ticks_diff(time.ticks_ms(), t0) + 999) // 1000
     afficher("BOUGE", "LA MAIN", "PIR GPIO%d %ds" % (config.BROCHE_PIR, reste))
     if pir.value():
         pir_ok = True
