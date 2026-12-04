@@ -129,8 +129,8 @@ indique ce qui est réellement branché et testé (3–4 déc. 2026).
 | Kit breadboard, fils, boîtier | identique | — | Montage, maquette | — | — |
 
 Les trois substitutions hors liste doivent être approuvées par Maxime ; sinon on revient au LCD Module,
-aux White LED Module et aux push button 2 pin, sans changer les broches. Le passage au LCD demande
-seulement de changer le pilote d'écran dans le code (`lcd.py` vise encore le LCD 16x2 à 0x27).
+aux White LED Module et aux push button 2 pin, sans changer les broches. Le code gère les deux écrans :
+`ECRAN = "OLED"` ou `ECRAN = "LCD"` dans `src/config.py` (pilotes dans `src/lcd.py`).
 
 ## 6. Attribution des broches
 

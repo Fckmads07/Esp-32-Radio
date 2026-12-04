@@ -4,23 +4,25 @@
 # Etats : DEMARRAGE, LECTURE, PAUSE, VEILLE, ERREUR, plus le modificateur
 # NUIT (photoresistance, actif en LECTURE et PAUSE).
 #
-#   DEMARRAGE -> PAUSE          LCD present et au moins une melodie valide
+#   DEMARRAGE -> PAUSE          ecran present et au moins une melodie valide
 #   DEMARRAGE -> ERREUR         sinon
 #   PAUSE <-> LECTURE           bouton LECTURE/PAUSE
 #   LECTURE                     PREC./SUIV. ou fin de melodie -> autre piste
 #   LECTURE/PAUSE -> VEILLE     60 s sans presence
 #   VEILLE -> etat d'avant      des qu'une presence est detectee
-#   LECTURE -> ERREUR           plus aucune melodie lisible (ou LCD perdu)
+#   LECTURE -> ERREUR           plus aucune melodie lisible (ou ecran perdu)
 #   ERREUR -> DEMARRAGE         toutes les 3 s ou sur un bouton
 #
 # Boucle non bloquante : aucun sleep, tous les delais avec ticks_ms() et
 # ticks_diff(). Seule exception : l'initialisation du LCD (environ 70 ms)
-# au DEMARRAGE, imposee par le HD44780.
+# au DEMARRAGE, imposee par le HD44780 (l'OLED n'en a pas besoin).
+#
+# L'ecran (OLED ou LCD) se choisit avec config.ECRAN ; voir lcd.py.
 
 from machine import Pin, I2C
 import time
 import config
-from lcd import Lcd, CAR_LECTURE, CAR_PAUSE, MOTIF_LECTURE, MOTIF_PAUSE
+from lcd import creer_ecran, adresse_ecran, CAR_LECTURE, CAR_PAUSE, MOTIF_LECTURE, MOTIF_PAUSE
 from melodie import Lecteur
 from boutons import Bouton
 from capteurs import Potentiometre, Photoresistance, Pir
@@ -62,8 +64,7 @@ class Radio:
         # Refait toute l'initialisation (le LCD a pu etre debranche)
         self.lignes_lcd = [None, None]
         try:
-            self.lcd = Lcd(self.i2c, config.LCD_ADRESSE,
-                           config.LCD_COLONNES, config.LCD_LIGNES)
+            self.lcd = creer_ecran(self.i2c)
             self.lcd.caractere_perso(CAR_LECTURE, MOTIF_LECTURE)
             self.lcd.caractere_perso(CAR_PAUSE, MOTIF_PAUSE)
             return True
@@ -128,7 +129,7 @@ class Radio:
         if lcd_present:
             self.afficher("RadioSense", "Chargement...")
         else:
-            print("LCD absent a l'adresse", hex(config.LCD_ADRESSE))
+            print("Ecran", config.ECRAN, "absent a l'adresse", hex(adresse_ecran()))
         nombre = self.lecteur.charger()
         print(nombre, "melodie(s) valide(s)")
         if lcd_present and nombre > 0:
@@ -206,7 +207,7 @@ class Radio:
             if time.ticks_diff(maintenant, self.t_lcd) >= config.LCD_RAFRAICHISSEMENT_MS:
                 self.t_lcd = maintenant
                 if not self.afficher(self.lecteur.titre, self.ligne_info()):
-                    print("LCD perdu")
+                    print("Ecran perdu")
                     self.changer_etat(ERREUR, maintenant)
 
     def eteindre(self):

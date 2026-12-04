@@ -24,3 +24,9 @@ desktop.ini
 
 # Fichiers temporaires de Word
 ~$*.docx
+
+# Fichiers gardés sur l'ordinateur mais plus suivis par git
+# (tests de diagnostic du buzzer, devenus inutiles ; fichiers .gitkeep)
+tests/scan_buzzer.py
+tests/test_buzzer_continu.py
+.gitkeep

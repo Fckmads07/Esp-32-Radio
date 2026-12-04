@@ -1,16 +1,16 @@
-# test_lcd.py - Livrable 2 : test du LCD Module seul
+# test_lcd.py - Livrable 2 : test de l'ecran seul (OLED ou LCD, selon config.ECRAN)
 #
 # Copier d'abord src/ sur la carte (config.py et lcd.py) :
 #   mpremote connect auto fs cp -r src/. :
 #   mpremote connect auto run tests/test_lcd.py
 #
 # A verifier :
-#   1. l'adresse I2C trouvee (0x27, parfois 0x3F) ;
-#   2. "RadioSense" / "Test LCD" lisibles (sinon, tourner le potentiometre
-#      de contraste bleu au dos du module) ;
+#   1. l'adresse I2C trouvee (OLED : 0x3C ; LCD : 0x27, parfois 0x3F) ;
+#   2. "RadioSense" / "Test ecran" lisibles (LCD : sinon, tourner le
+#      potentiometre de contraste bleu au dos du module) ;
 #   3. les symboles lecture et pause ;
 #   4. le compteur qui monte sans clignotement de l'ecran ;
-#   5. le retroeclairage qui clignote a 1 Hz.
+#   5. le retroeclairage (OLED : tout l'affichage) qui clignote a 1 Hz.
 #
 # Rappel : LCD en 5 V -> retirer les resistances de rappel du PCF8574 ou
 # ajouter un convertisseur de niveau (jamais 5 V sur SDA/SCL de l'ESP32).
@@ -18,7 +18,7 @@
 from machine import Pin, I2C
 import time
 import config
-from lcd import Lcd, CAR_LECTURE, CAR_PAUSE, MOTIF_LECTURE, MOTIF_PAUSE
+from lcd import creer_ecran, adresse_ecran, CAR_LECTURE, CAR_PAUSE, MOTIF_LECTURE, MOTIF_PAUSE
 
 
 def principal():
@@ -27,19 +27,21 @@ def principal():
     adresses = i2c.scan()
     print("Adresses I2C trouvees :", [hex(a) for a in adresses])
 
-    if config.LCD_ADRESSE not in adresses:
-        print("ECHEC : aucun LCD a l'adresse", hex(config.LCD_ADRESSE))
+    if adresse_ecran() not in adresses:
+        print("ECHEC : aucun ecran", config.ECRAN, "a l'adresse", hex(adresse_ecran()))
+        if 0x3C in adresses:
+            print("-> OLED trouve : mettre ECRAN = \"OLED\" dans config.py")
         for autre in (0x27, 0x3F):
             if autre in adresses:
-                print("-> mettre LCD_ADRESSE =", hex(autre), "dans config.py")
+                print("-> LCD trouve : ECRAN = \"LCD\" et LCD_ADRESSE =", hex(autre))
         if not adresses:
-            print("-> verifier SDA (21), SCL (22), 5 V et GND")
+            print("-> verifier SDA (21), SCL (22), l'alimentation et GND")
         return
 
-    lcd = Lcd(i2c, config.LCD_ADRESSE, config.LCD_COLONNES, config.LCD_LIGNES)
+    lcd = creer_ecran(i2c)
     print("1. Texte")
     lcd.ecrire_ligne(0, "RadioSense")
-    lcd.ecrire_ligne(1, "Test LCD")
+    lcd.ecrire_ligne(1, "Test ecran")
     time.sleep_ms(2000)   # pauses d'observation entre les etapes du test
 
     print("2. Symboles lecture et pause")
@@ -79,9 +81,9 @@ def principal():
             lcd.retroeclairage(allume)
     lcd.retroeclairage(True)
 
-    lcd.ecrire_ligne(0, "Test LCD")
+    lcd.ecrire_ligne(0, "Test ecran")
     lcd.ecrire_ligne(1, "termine")
-    print("Test LCD termine : verifier les etapes 1 a 5 a l'oeil.")
+    print("Test ecran termine : verifier les etapes 1 a 5 a l'oeil.")
 
 
 principal()

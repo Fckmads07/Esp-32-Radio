@@ -37,7 +37,7 @@ docs/            documentation des livrables et schéma de câblage
 src/             code copié sur l'ESP32
   main.py        boucle principale et machine à états (se lance seul)
   config.py      broches, seuils et délais
-  lcd.py         pilote du LCD 16x2 (HD44780 + PCF8574, I2C)
+  lcd.py         pilotes d'ecran : OLED SSD1306 et LCD 16x2 (config.ECRAN)
   melodie.py     analyse RTTTL, liste de pistes, lecteur de notes non bloquant
   boutons.py     anti-rebond des boutons
   capteurs.py    potentiomètre, photorésistance (NUIT), PIR (présence)
@@ -60,7 +60,7 @@ tests/           un script de test par module, lancé sur la carte
 
 LCD et PIR en 5 V (VIN), le reste en 3,3 V. Jamais plus de 3,3 V sur une entrée de l'ESP32. Les détails sont dans le [livrable 1](docs/livrable1.md) et le [schéma de câblage](docs/schema_cablage.png).
 
-**Montage actuel (4 déc. 2026)** : mêmes broches, mais trois composants hors liste, à faire approuver : un écran OLED SSD1306 (I2C 0x3C, alimenté en **3,3 V**) au lieu du LCD 16x2, des DEL simples avec une résistance de 110 Ω (verte = rythme, jaune = état) au lieu des White LED Module, et des boutons à 4 pattes branchés en diagonale. `lcd.py` vise encore le LCD : avec l'OLED, `main.py` passe en ERREUR. Les tests `test_ecran_buzzer_pir.py` et `test_pot_volume.py` utilisent l'OLED.
+**Montage actuel (4 déc. 2026)** : mêmes broches, mais trois composants hors liste, à faire approuver : un écran OLED SSD1306 (I2C 0x3C, alimenté en **3,3 V**) au lieu du LCD 16x2, des DEL simples avec une résistance de 110 Ω (verte = rythme, jaune = état) au lieu des White LED Module, et des boutons à 4 pattes branchés en diagonale. `config.ECRAN = "OLED"` choisit le pilote de l'OLED dans `lcd.py` (même affichage en 2 lignes, en gros caractères) ; `ECRAN = "LCD"` revient au LCD 16x2.
 
 ## Mise en route
 

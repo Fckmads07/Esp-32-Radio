@@ -8,14 +8,15 @@
 # Broches (ESP32 DevKit V1, WROOM-32)
 # ---------------------------------------------------------------------------
 
-# LCD Module (HD44780 + PCF8574) en I2C
+# Ecran en I2C (OLED SSD1306 ou LCD Module, voir ECRAN plus bas)
 BROCHE_SDA = 21
 BROCHE_SCL = 22
 
 # Passive Buzzer (PWM : freq = note, duty = volume)
 BROCHE_BUZZER = 25
 
-# push button 2 pin x3 (Pin.PULL_UP, actifs a LOW)
+# 3 boutons (Pin.PULL_UP, actifs a LOW) ; montage actuel : boutons a 4 pattes
+# branches en diagonale (hors liste, la liste prevoit des push button 2 pin)
 BROCHE_BOUTON_PREC = 32
 BROCHE_BOUTON_LECTURE = 33
 BROCHE_BOUTON_SUIV = 13
@@ -27,18 +28,24 @@ BROCHE_LDR = 35   # Photocell Sensor (luminosite)
 # PIR Motion Sensor (sortie d'environ 3,3 V)
 BROCHE_PIR = 14
 
-# White LED Module x2
-BROCHE_DEL_RYTHME = 17   # PWM
+# 2 DEL ; montage actuel : DEL simples + 110 ohms (hors liste, la liste prevoit
+# des White LED Module)
+BROCHE_DEL_RYTHME = 17   # PWM, broche TX2 (DEL verte)
 BROCHE_DEL_ETAT = 16     # sortie numerique (OK sur WROOM, pas sur WROVER)
 
 # ---------------------------------------------------------------------------
-# LCD
+# Ecran
 # ---------------------------------------------------------------------------
 
+# "OLED" : OLED SSD1306 128x64 du montage actuel (hors liste, a faire approuver)
+# "LCD"  : LCD Module 16x2 (HD44780 + PCF8574) de la liste du cours
+ECRAN = "OLED"
+OLED_ADRESSE = 0x3C       # verifier avec i2c.scan()
 LCD_ADRESSE = 0x27        # verifier avec i2c.scan() : parfois 0x3F
-LCD_COLONNES = 16
+LCD_COLONNES = 16         # 2 lignes de 16 caracteres, sur les deux ecrans
 LCD_LIGNES = 2
-I2C_FREQ = 100000         # le PCF8574 est prevu pour 100 kHz
+# Le SSD1306 accepte 400 kHz ; le PCF8574 du LCD est prevu pour 100 kHz
+I2C_FREQ = 400000 if ECRAN == "OLED" else 100000
 LCD_RAFRAICHISSEMENT_MS = 200
 
 # ---------------------------------------------------------------------------
